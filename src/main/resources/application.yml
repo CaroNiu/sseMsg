@@ -1,0 +1,36 @@
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/sse_demo?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC
+    username: root
+    password: password
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: false
+
+  redis:
+    host: localhost
+    port: 6379
+
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+
+app:
+  sse:
+    session-ttl-seconds: 300
+    max-delivery-attempts: 5
+    retry-interval-seconds: 30
+  rabbit:
+    queue: sse.outbound
+
+server:
+  port: 8080
+
+logging:
+  level:
+    root: INFO
